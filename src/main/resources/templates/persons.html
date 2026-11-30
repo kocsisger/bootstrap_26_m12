@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Persons</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4">
+    <h1>Persons</h1>
+    <a th:href="@{/}" class="btn btn-outline-secondary mb-3">Home</a>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>First name</th><th>Last name</th>
+            <th>Email</th><th>Enabled</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="person : ${personsList}">
+            <td th:text="${person.id}">1</td>
+            <td th:text="${person.firstName}">Anna</td>
+            <td th:text="${person.lastName}">Kiss</td>
+            <td th:text="${person.email}">anna@example.com</td>
+            <td th:text="${person.enabled}">true</td>
+            <td>
+                <form th:action="@{/persons/delete/{id}(id=${person.id})}"
+                      method="post" class="d-inline">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-danger">
+                        Delete
+                    </button>
+                </form>
+                <form th:action="@{/persons/update/{id}(id=${person.id})}"
+                      method="post" class="d-inline">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-primary">
+                        Update
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
